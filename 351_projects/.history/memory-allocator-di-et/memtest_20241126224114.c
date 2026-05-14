@@ -38,7 +38,7 @@ int main(int argc, char *argv[])
     int size = rand_between(1, strlen(test_string) + 1);
     fprintf(stderr, "\n\n\n[%d] size: %d\n", ix, size);
 
-    ptrs[ix] = memory_manager_malloc(size);
+    ptrs[ix] = malloc(size);
     if (ptrs[ix] == NULL)
     {
       printf("[%d] malloc failed\n", ix);
@@ -60,7 +60,7 @@ int main(int argc, char *argv[])
     {
       fprintf(stderr, "\n[%d] randomly freeing %p ('%s')\n", index_to_free,
               ptrs[index_to_free], ptrs[index_to_free]);
-      memory_manager_free(ptrs[index_to_free]);
+      free(ptrs[index_to_free]);
       fprintf(stderr, "[%d] freed %p\n", index_to_free, ptrs[index_to_free]);
       ptrs[index_to_free] = NULL;
     }
@@ -71,7 +71,7 @@ int main(int argc, char *argv[])
     if (ptrs[ix])
     {
       fprintf(stderr, "[%d] freeing %p (%s)\n", ix, ptrs[ix], ptrs[ix]);
-      memory_manager_free(ptrs[ix]);
+      free(ptrs[ix]);
       fprintf(stderr, "[%d] freed %p\n", ix, ptrs[ix]);
     }
     else

@@ -58,7 +58,7 @@ int main(int argc, char *argv[])
     {
       fprintf(stderr, "\n[%d] randomly freeing %p ('%s')\n", index_to_free,
               ptrs[index_to_free], ptrs[index_to_free]);
-      memory_manager_free(ptrs[index_to_free]);
+      free(ptrs[index_to_free]);
       fprintf(stderr, "[%d] freed %p\n", index_to_free, ptrs[index_to_free]);
       ptrs[index_to_free] = NULL;
     }
@@ -69,7 +69,7 @@ int main(int argc, char *argv[])
     if (ptrs[ix])
     {
       fprintf(stderr, "[%d] freeing %p (%s)\n", ix, ptrs[ix], ptrs[ix]);
-      memory_manager_free(ptrs[ix]);
+      free(ptrs[ix]);
       fprintf(stderr, "[%d] freed %p\n", ix, ptrs[ix]);
     }
     else

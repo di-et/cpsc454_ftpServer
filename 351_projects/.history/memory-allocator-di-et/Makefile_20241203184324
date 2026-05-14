@@ -1,0 +1,22 @@
+all: memtest_sys memtest_sys_dbg memory_allocator
+
+memory_allocator : memory_allocator.c memory_manager.c memory_manager.h
+	gcc -o memory_allocator memory_allocator.c memory_manager.c
+
+memtest_sys: memory_allocator.c
+	@echo "Building memtest_sys (system malloc, no debug)..."
+	gcc -o memtest_sys memory_allocator.c
+	@echo ""
+
+memtest_sys_dbg: memory_allocator.c
+	@echo "Building memtest_sys (system malloc, debug enabled)..."
+	gcc -o memtest_sys_dbg -DDEBUG memory_allocator.c
+	@echo ""
+
+memtest_dev: memory_allocator.c memory_manager.c memory_manager.h
+	@echo "Building memtest_dev (our malloc, debug enabled)..."
+	gcc -o memtest_dev -DDEBUG -Wno-deprecated-declarations memtest.c memory_manager.c
+	@echo ""
+
+clean:
+	rm -f memtest_sys memtest_dev memtest_sys_dbg

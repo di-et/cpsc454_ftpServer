@@ -19,7 +19,7 @@ block_t blocks[LIST_SIZE];
 
 int blocks_in_use = 0;
 
-void *memory_manager_malloc(size_t requestedSize)
+void *malloc(size_t requestedSize)
 {
     // look for a block in blocks that is free and is bigger than requested size (check)
     for (int ix = 0; ix < blocks_in_use; ix++)
@@ -70,7 +70,7 @@ void *memory_manager_malloc(size_t requestedSize)
     return allocated_memory_block;
 }
 
-void memory_manager_free(void *ptr)
+void free(void *ptr)
 {
     // find the block in the list and change it from allocated to free
     for (int ix = 0; ix < blocks_in_use; ix++)
@@ -83,7 +83,7 @@ void memory_manager_free(void *ptr)
     }
 }
 
-void *memory_manager_realloc(void *ptr, size_t size)
+void *realloc(void *ptr, size_t size)
 {
     printf("memory_manager_realloc(%p, %ld)\n", ptr, size);
     // function shall deallocate the old 

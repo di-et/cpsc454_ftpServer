@@ -4,6 +4,7 @@
         "socket.h": "c",
         "http_response.h": "c",
         "unistd.h": "c",
-        "memory_manager.h": "c"
+        "memory_manager.h": "c",
+        "stdlib.h": "c"
     }
 }

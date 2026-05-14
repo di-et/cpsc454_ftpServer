@@ -11,14 +11,14 @@ int main(int argc, char *argv[])
     memory_manager_print_heap();
 
 
-    void *ptr1 = memory_manager_malloc(100);
+    void *ptr1 = malloc(100);
 
     memory_manager_print_heap();
 
 
     printf("ptr1 = %p\n", ptr1);
     assert(ptr1 != NULL);
-    memory_manager_free(ptr1);
+    free(ptr1);
 
     memory_manager_print_heap();
 
